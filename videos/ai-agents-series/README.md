@@ -15,19 +15,13 @@ Every example runs on your own computer with **no API key and no account**. Inst
 
 ## How to run
 
-You need Python 3.10 or newer.
+First-time setup (Python, download, virtual environment, installs) is in the [main README](../../README.md#how-to-run-the-examples). Then:
 
 ```bash
 cd videos/ai-agents-series/ep1-ai-agents
 python 02_agent_loop.py
 ```
 
-Episode 2 uses the official MCP Python SDK:
-
-```bash
-pip install -r ep2-mcp/requirements.txt
-```
-
-To run every script in the series and see which pass, go to the top of the repo and run `python run_all.py`.
+Or run every script in the series from the top folder of the repo with `python run_all.py`.
 
 Learn each topic step by step at [learningquiz.in](https://learningquiz.in): the **AI Coding Agents**, **MCP** and **LLMOps** tutorials, and **Security of AI Systems** in the Cybersecurity tutorial.
