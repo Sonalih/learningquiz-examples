@@ -1,4 +1,4 @@
-# Episode 3: RAG in One Hour
+# Episode 3: The Chatbot That Lied (RAG)
 
 The support bot promises a free lunch for a year. The team fixes it with retrieval-augmented generation (RAG): fetch the right policy first, then answer from it.
 
@@ -20,7 +20,7 @@ First time? Follow the setup steps in the [main README](../../../README.md#how-t
 From the top folder of the repo:
 
 ```bash
-cd videos/ai-agents-series/ep3-rag
+cd videos/aiintern/ep3-rag
 python 01_the_lie.py
 python 02_cards_and_stars.py
 python 03_answer_with_source.py

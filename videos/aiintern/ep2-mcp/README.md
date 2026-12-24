@@ -1,4 +1,4 @@
-# Episode 2: MCP in One Hour
+# Episode 2: Giving the AI Hands (MCP)
 
 Nibbo gets "hands": a real [Model Context Protocol](https://modelcontextprotocol.io) server gives him tools, documents and templates.
 
@@ -16,7 +16,7 @@ First time? Follow the setup steps in the [main README](../../../README.md#how-t
 From the top folder of the repo:
 
 ```bash
-cd videos/ai-agents-series/ep2-mcp
+cd videos/aiintern/ep2-mcp
 pip install -r requirements.txt
 python 01_discover.py
 python 02_use_tools.py

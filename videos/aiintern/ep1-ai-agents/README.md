@@ -1,4 +1,4 @@
-# Episode 1: AI Agents in One Hour
+# Episode 1: The Intern Who Never Sleeps (AI Agents)
 
 Nibbo joins Lunchbox London as an AI intern and learns what makes an agent more than a chatbot.
 
@@ -17,7 +17,7 @@ First time? Follow the setup steps in the [main README](../../../README.md#how-t
 From the top folder of the repo:
 
 ```bash
-cd videos/ai-agents-series/ep1-ai-agents
+cd videos/aiintern/ep1-ai-agents
 python 01_chatbot_vs_agent.py
 python 02_agent_loop.py
 python 03_memory_backpack.py

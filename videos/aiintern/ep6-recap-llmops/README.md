@@ -1,4 +1,4 @@
-# Episode 6: Recap, Everything About AI Agents in One Hour
+# Episode 6: The AI Bill (LLMOps + Recap)
 
 Nibbo's whole journey, plus how to run an AI system every day (LLMOps).
 
@@ -18,7 +18,7 @@ First time? Follow the setup steps in the [main README](../../../README.md#how-t
 From the top folder of the repo:
 
 ```bash
-cd videos/ai-agents-series/ep6-recap-llmops
+cd videos/aiintern/ep6-recap-llmops
 python 01_evals_and_rollback.py
 python 02_tracing.py
 python 03_the_ai_bill.py

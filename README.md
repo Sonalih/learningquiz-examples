@@ -6,7 +6,7 @@ Runnable code for the [LearningQuiz](https://learningquiz.in) tutorials and the 
 
 | Series | Folder | Videos |
 |---|---|---|
-| Nibbo, the AI Intern (AI agents) | [videos/ai-agents-series](videos/ai-agents-series) | 6 one-hour episodes: agents, MCP, RAG, AI coding agents, prompt injection, recap and LLMOps |
+| Nibbo, the AI Intern | [videos/aiintern](videos/aiintern) | 6 one-hour episodes: The Intern Who Never Sleeps (AI Agents), Giving the AI Hands (MCP), The Chatbot That Lied (RAG), Who Deleted the Tests? (AI Coding Agents), The 2:58 a.m. Email (Prompt Injection), The AI Bill (LLMOps + Recap) |
 
 ## Tutorials
 
@@ -58,8 +58,8 @@ You will see `(.venv)` at the start of the line. Run the activate command again 
 ### 4. Install what the examples need
 
 ```bash
-pip install -r videos/ai-agents-series/ep2-mcp/requirements.txt
-pip install -r videos/ai-agents-series/ep4-coding-agent/requirements.txt
+pip install -r videos/aiintern/ep2-mcp/requirements.txt
+pip install -r videos/aiintern/ep4-coding-agent/requirements.txt
 ```
 
 The first installs the official MCP Python SDK (Episode 2). The second adds time zone data on Windows (Episode 4) and does nothing on macOS or Linux. Every other example uses only Python's standard library.
@@ -69,7 +69,7 @@ The first installs the official MCP Python SDK (Episode 2). The second adds time
 Go into the episode's folder and run a script:
 
 ```bash
-cd videos/ai-agents-series/ep1-ai-agents
+cd videos/aiintern/ep1-ai-agents
 python 02_agent_loop.py
 ```
 
@@ -92,7 +92,7 @@ You should see a `PASS` line for each script and `21 passed, 0 failed` at the en
 |---|---|
 | `python: command not found` or `'python' is not recognized` | Use `python3`, or reinstall Python with "Add to PATH" ticked |
 | `ModuleNotFoundError: No module named 'mcp'` | Activate the virtual environment and run step 4 again |
-| `ZoneInfoNotFoundError` on Windows | Run `pip install -r videos/ai-agents-series/ep4-coding-agent/requirements.txt` |
+| `ZoneInfoNotFoundError` on Windows | Run `pip install -r videos/aiintern/ep4-coding-agent/requirements.txt` |
 | `No such file or directory` | You are in the wrong folder: `cd` into the episode's folder first, or use `run_all.py` from the top folder |
 
 ## Rules for every example

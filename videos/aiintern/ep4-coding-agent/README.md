@@ -1,4 +1,4 @@
-# Episode 4: My AI Wrote the Code. Who Fixes the Bug?
+# Episode 4: Who Deleted the Tests? (AI Coding Agents)
 
 An AI coding agent wrote the delivery-time code. Customers are now told their 3 p.m. lunch arrives at "03:00".
 
@@ -19,7 +19,7 @@ First time? Follow the setup steps in the [main README](../../../README.md#how-t
 From the top folder of the repo:
 
 ```bash
-cd videos/ai-agents-series/ep4-coding-agent
+cd videos/aiintern/ep4-coding-agent
 pip install -r requirements.txt   # Windows only: time zone data
 python 01_the_bug.py
 python 02_agent_fixes_it.py

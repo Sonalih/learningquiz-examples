@@ -1,4 +1,4 @@
-# Episode 5: Prompt Injection, the Email That Hacked the AI
+# Episode 5: The 2:58 a.m. Email (Prompt Injection)
 
 At 2:58 a.m. an email arrives with an instruction hidden in white, 1-pixel text. A naive assistant obeys it and emails 2,000 customers "90% off forever".
 
@@ -19,7 +19,7 @@ First time? Follow the setup steps in the [main README](../../../README.md#how-t
 From the top folder of the repo:
 
 ```bash
-cd videos/ai-agents-series/ep5-prompt-injection
+cd videos/aiintern/ep5-prompt-injection
 python 01_the_attack.py
 python 02_find_the_hidden_text.py
 python 03_red_team.py
