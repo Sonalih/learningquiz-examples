@@ -1,1 +1,5 @@
-// Uses the shared settings in ../build.gradle
+dependencies {
+    // Reads "order placed" from an SQS queue, only when lunchbox.queue-url is set
+    implementation platform('software.amazon.awssdk:bom:2.31.0')
+    implementation 'software.amazon.awssdk:sqs'
+}

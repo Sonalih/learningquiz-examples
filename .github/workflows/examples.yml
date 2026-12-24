@@ -27,8 +27,9 @@ jobs:
           python -m pip install -r tutorials/data-careers/requirements.txt
           python -m pip install -r videos/aiintern/ep2-mcp/requirements.txt
           python -m pip install -r videos/aiintern/ep4-coding-agent/requirements.txt
+          python -m pip install -r tutorials/aws/requirements.txt
       - name: Run every Python example
-        run: python run_all.py videos tutorials/python tutorials/data-careers
+        run: python run_all.py videos tutorials/python tutorials/data-careers tutorials/aws
 
   java:
     strategy:

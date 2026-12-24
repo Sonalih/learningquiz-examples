@@ -1,0 +1,10 @@
+resource,service,team,environment,monthly_usd,avg_cpu_percent
+orders-api-asg,EC2,orders,prod,182.40,41
+orders-db,RDS,orders,prod,96.30,22
+menu-photos,S3,menu,prod,8.75,
+delivery-tracker,DynamoDB,delivery,prod,14.20,
+load-balancer,ELB,orders,prod,22.60,
+test-db-priya,RDS,,test,96.30,0.4
+nat-gateway-old-vpc,NAT Gateway,,test,43.80,
+demo-server-diwali,EC2,orders,test,61.30,1.1
+cloudwatch-logs,CloudWatch,orders,prod,11.90,
