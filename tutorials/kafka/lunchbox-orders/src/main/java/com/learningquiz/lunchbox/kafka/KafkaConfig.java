@@ -13,7 +13,7 @@ import org.springframework.util.backoff.FixedBackOff;
 public class KafkaConfig {
 
     public static final String ORDERS = "orders";
-    public static final String DEAD_LETTERS = "orders.DLT";
+    public static final String DEAD_LETTERS = "orders-dlt";
 
     /** 3 partitions: up to 3 kitchen workers can cook at the same time. */
     @Bean
@@ -28,7 +28,7 @@ public class KafkaConfig {
 
     /**
      * The fix for "the orders that vanished": a failing order is retried twice,
-     * 200 ms apart, and if it still fails it goes to orders.DLT instead of being lost.
+     * 200 ms apart, and if it still fails it goes to orders-dlt instead of being lost.
      */
     @Bean
     DefaultErrorHandler errorHandler(KafkaTemplate<String, String> template) {
