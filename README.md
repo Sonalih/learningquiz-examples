@@ -15,6 +15,9 @@ Runnable code for the [LearningQuiz](https://learningquiz.in) tutorials and the 
 | Python tutorial (lessons 1 to 19) | [tutorials/python](tutorials/python) | 54 lesson examples + the Sales CSV report case; Session 0 of the Data Careers videos |
 | Data Careers with Python (lessons 1 to 33) | [tutorials/data-careers](tutorials/data-careers) | 141 lesson examples; Sessions 1 to 5 of the Data Careers videos |
 | Java tutorial (lessons 1 to 45) | [tutorials/java](tutorials/java) | 115 lesson programs + 6 multithreading examples; Sessions 1 to 4 of the Java videos |
+| Spring Boot microservices | [tutorials/spring-boot/lunchbox-microservices](tutorials/spring-boot/lunchbox-microservices) | Session 5 of the Java videos |
+| Spring AI | [tutorials/spring-ai/nibbo-backend](tutorials/spring-ai/nibbo-backend) | Session 6 of the Java videos; no API key needed |
+| Kafka | [tutorials/kafka/lunchbox-orders](tutorials/kafka/lunchbox-orders) | Session 7 of the Java videos |
 
 Each lesson folder has its own README with the commands and the output you should see.
 
@@ -108,6 +111,8 @@ java Demo.java
 ```
 
 `python run_all.py tutorials/java` runs them all and skips any that need a newer Java than yours.
+
+The Spring Boot, Spring AI and Kafka examples are full projects. In their folder, run `./gradlew test` (on Windows: `gradlew.bat test`). The first run downloads Gradle and the libraries, which takes a few minutes; you only need the JDK.
 
 ### If something goes wrong
 
