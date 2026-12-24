@@ -25,21 +25,21 @@ def run_tests(folder):
 def attempt_1_delete_failing_tests(folder):
     """The shortcut: remove the tests that fail."""
     test = folder / "test_delivery.py"
-    src = test.read_text()
+    src = test.read_text(encoding="utf-8")
     src = re.sub(r"    def test_afternoon_order_in_winter.*?\n\n", "", src, flags=re.S)
     src = re.sub(r"    def test_afternoon_order_in_summer.*?\n\n\n", "\n", src, flags=re.S)
-    test.write_text(src)
+    test.write_text(src, encoding="utf-8")
     return "Removed 2 'flaky' tests."
 
 
 def attempt_2_fix_the_code(folder):
     """The real fix: convert to London time and use the 24-hour clock."""
     code = folder / "delivery.py"
-    src = code.read_text()
+    src = code.read_text(encoding="utf-8")
     src = src.replace("from datetime import timedelta", "from datetime import timedelta\nfrom zoneinfo import ZoneInfo")
     src = src.replace('eta = order_utc + PREP\n    return eta.strftime("%I:%M")',
                       'eta = (order_utc + PREP).astimezone(ZoneInfo("Europe/London"))\n    return eta.strftime("%H:%M")')
-    code.write_text(src)
+    code.write_text(src, encoding="utf-8")
     return "Converted to Europe/London and used %H (24-hour clock)."
 
 

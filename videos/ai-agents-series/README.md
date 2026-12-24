@@ -28,4 +28,6 @@ Episode 2 uses the official MCP Python SDK:
 pip install -r ep2-mcp/requirements.txt
 ```
 
+To run every script in the series and see which pass, go to the top of the repo and run `python run_all.py`.
+
 Learn each topic step by step at [learningquiz.in](https://learningquiz.in): the **AI Coding Agents**, **MCP** and **LLMOps** tutorials, and **Security of AI Systems** in the Cybersecurity tutorial.

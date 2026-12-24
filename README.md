@@ -12,8 +12,23 @@ Runnable code for the [LearningQuiz](https://learningquiz.in) tutorials and the 
 
 Examples for the tutorials on learningquiz.in will be added here, one tutorial at a time.
 
+## Run everything at once
+
+```bash
+pip install -r videos/ai-agents-series/ep2-mcp/requirements.txt
+pip install -r videos/ai-agents-series/ep4-coding-agent/requirements.txt
+python run_all.py          # every example
+python run_all.py ep3      # just one episode
+```
+
+GitHub runs the same check on Linux, Windows and macOS for every change.
+
 ## Rules for every example
 
 - Runs with no paid API key and no account.
 - Every output shown in a video or tutorial comes from really running the code.
 - Code and small files only: no videos or large datasets in this repo.
+
+## Licence
+
+MIT: use, change and share the code freely. See [LICENSE](LICENSE).

@@ -20,7 +20,7 @@ TRACE = [
 
 print("TRACE  request 7f3a")
 for depth, step, ms, tokens, note in TRACE:
-    pad = "  " * depth + ("└─ " if depth else "")
+    pad = "  " * depth + ("+- " if depth else "")
     extra = f"{ms:>5} ms" + (f"  {tokens:>4} tokens" if tokens else "")
     print(f"{pad}{step:<40}{extra:<22} {note}")
 total_ms = TRACE[0][2]
