@@ -4,3 +4,9 @@ __pycache__/
 venv/
 .env
 .DS_Store
+
+# files the tutorial examples write when you run them
+*.joblib
+tutorials/**/revenue.png
+tutorials/**/notes.txt
+tutorials/python/practical-sales-report/orders_*.csv
