@@ -10,7 +10,12 @@ Runnable code for the [LearningQuiz](https://learningquiz.in) tutorials and the 
 
 ## Tutorials
 
-Examples for the tutorials on learningquiz.in will be added here, one tutorial at a time.
+| Tutorial | Folder | Examples |
+|---|---|---|
+| Python tutorial (lessons 1 to 19) | [tutorials/python](tutorials/python) | 54 lesson examples + the Sales CSV report case; Session 0 of the Data Careers videos |
+| Data Careers with Python (lessons 1 to 33) | [tutorials/data-careers](tutorials/data-careers) | 141 lesson examples; Sessions 1 to 5 of the Data Careers videos |
+
+Each lesson folder has its own README with the commands and the output you should see.
 
 ## How to run the examples
 
@@ -58,11 +63,12 @@ You will see `(.venv)` at the start of the line. Run the activate command again 
 ### 4. Install what the examples need
 
 ```bash
+pip install -r tutorials/data-careers/requirements.txt
 pip install -r videos/aiintern/ep2-mcp/requirements.txt
 pip install -r videos/aiintern/ep4-coding-agent/requirements.txt
 ```
 
-The first installs the official MCP Python SDK (Episode 2). The second adds time zone data on Windows (Episode 4) and does nothing on macOS or Linux. Every other example uses only Python's standard library.
+The first installs pandas, NumPy, scikit-learn and the other data libraries (Data Careers). The second installs the official MCP Python SDK (AI Intern, Episode 2). The third adds time zone data on Windows (AI Intern, Episode 4) and does nothing on macOS or Linux. The Python tutorial examples and the other AI Intern examples use only Python's standard library. Install only what you need.
 
 ### 5. Run one example
 
@@ -80,18 +86,19 @@ Each episode's README lists its scripts and the output you should see.
 From the top folder of the repo:
 
 ```bash
-python run_all.py          # every example
-python run_all.py ep3      # just one episode
+python run_all.py                  # every example
+python run_all.py ep3              # just one episode
+python run_all.py data-careers     # just one tutorial
 ```
 
-You should see a `PASS` line for each script and `21 passed, 0 failed` at the end. GitHub runs the same check on Linux, Windows and macOS for every change.
+You should see a `PASS` line for each script and `0 failed` at the end. Some tutorial examples stop with an error on purpose to show the message; `run_all.py` knows which, and counts them as passing when they do. GitHub runs the same check on Linux, Windows and macOS for every change.
 
 ### If something goes wrong
 
 | Problem | Fix |
 |---|---|
 | `python: command not found` or `'python' is not recognized` | Use `python3`, or reinstall Python with "Add to PATH" ticked |
-| `ModuleNotFoundError: No module named 'mcp'` | Activate the virtual environment and run step 4 again |
+| `ModuleNotFoundError: No module named 'mcp'` (or `'pandas'`) | Activate the virtual environment and run step 4 again |
 | `ZoneInfoNotFoundError` on Windows | Run `pip install -r videos/aiintern/ep4-coding-agent/requirements.txt` |
 | `No such file or directory` | You are in the wrong folder: `cd` into the episode's folder first, or use `run_all.py` from the top folder |
 

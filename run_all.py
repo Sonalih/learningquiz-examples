@@ -1,11 +1,16 @@
 """Run every example script in this repo and report which ones pass.
 
 Usage:
-    python run_all.py              # every example
-    python run_all.py ep3          # only folders whose path contains "ep3"
+    python run_all.py                  # every example
+    python run_all.py ep3              # only paths containing "ep3"
+    python run_all.py data-careers     # one tutorial
+    python run_all.py python/part1     # one part of a tutorial
 
 Each script runs from its own folder, the same way you would run it by hand.
+A script marked "expect-error" stops with an error on purpose (to show the
+message); it passes when it does exactly that.
 """
+import os
 import subprocess
 import sys
 import time
@@ -16,7 +21,10 @@ TIMEOUT = 120  # seconds per script
 
 
 def example_scripts(filters):
-    for script in sorted(ROOT.glob("videos/*/*/[0-9][0-9]_*.py")):
+    scripts = list(ROOT.glob("videos/*/*/[0-9][0-9]_*.py"))
+    scripts += [p for p in ROOT.glob("tutorials/**/*.py")
+                if p.name.startswith(("ex", "code", "walkthrough", "sales_report"))]
+    for script in sorted(scripts):
         rel = script.relative_to(ROOT).as_posix()
         if not filters or any(f in rel for f in filters):
             yield script
@@ -30,16 +38,20 @@ def main():
         start = time.time()
         try:
             run = subprocess.run(
-                [sys.executable, script.name],
+                [sys.executable, "-W", "ignore", script.name],
                 cwd=script.parent,
                 capture_output=True,
                 text=True,
                 encoding="utf-8",
                 errors="replace",
                 timeout=TIMEOUT,
+                env={**os.environ, "MPLBACKEND": "Agg"},
             )
-            ok = run.returncode == 0
+            expect_error = "# expect-error" in script.read_text(encoding="utf-8")
+            ok = (run.returncode != 0) if expect_error else (run.returncode == 0)
             detail = (run.stderr or run.stdout).strip().splitlines()[-3:]
+            if expect_error and not ok:
+                detail = ["expected an error on purpose, but the script finished without one"]
         except subprocess.TimeoutExpired:
             ok, detail = False, [f"timed out after {TIMEOUT} s"]
         took = time.time() - start
