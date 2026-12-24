@@ -10,3 +10,8 @@ venv/
 tutorials/**/revenue.png
 tutorials/**/notes.txt
 tutorials/python/practical-sales-report/orders_*.csv
+
+# Java build output
+build/
+.gradle/
+*.class
