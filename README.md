@@ -14,6 +14,7 @@ Runnable code for the [LearningQuiz](https://learningquiz.in) tutorials and the 
 |---|---|---|
 | Python tutorial (lessons 1 to 19) | [tutorials/python](tutorials/python) | 54 lesson examples + the Sales CSV report case; Session 0 of the Data Careers videos |
 | Data Careers with Python (lessons 1 to 33) | [tutorials/data-careers](tutorials/data-careers) | 141 lesson examples; Sessions 1 to 5 of the Data Careers videos |
+| Java tutorial (lessons 1 to 45) | [tutorials/java](tutorials/java) | 115 lesson programs + 6 multithreading examples; Sessions 1 to 4 of the Java videos |
 
 Each lesson folder has its own README with the commands and the output you should see.
 
@@ -93,6 +94,21 @@ python run_all.py data-careers     # just one tutorial
 
 You should see a `PASS` line for each script and `0 failed` at the end. Some tutorial examples stop with an error on purpose to show the message; `run_all.py` knows which, and counts them as passing when they do. GitHub runs the same check on Linux, Windows and macOS for every change.
 
+### Java examples
+
+The Java examples need a **JDK** (Java Development Kit), not just a Java runtime:
+
+1. Install a JDK: [Eclipse Temurin](https://adoptium.net) is free. Java 21 runs Java lessons 1 to 40; lessons 41 to 45 need Java 25.
+2. Check it: `java -version` should print 21 or higher.
+3. Run a program: every Java example is one file, `Demo.java`, and Java runs it directly with no build tool:
+
+```bash
+cd tutorials/java/part1-language-basics/01-variables-primitive-types-and-var/ex1
+java Demo.java
+```
+
+`python run_all.py tutorials/java` runs them all and skips any that need a newer Java than yours.
+
 ### If something goes wrong
 
 | Problem | Fix |
@@ -100,6 +116,7 @@ You should see a `PASS` line for each script and `0 failed` at the end. Some tut
 | `python: command not found` or `'python' is not recognized` | Use `python3`, or reinstall Python with "Add to PATH" ticked |
 | `ModuleNotFoundError: No module named 'mcp'` (or `'pandas'`) | Activate the virtual environment and run step 4 again |
 | `ZoneInfoNotFoundError` on Windows | Run `pip install -r videos/aiintern/ep4-coding-agent/requirements.txt` |
+| `java: command not found`, or `error: invalid source release` | Install a JDK 21 or newer (step "Java examples") and open a new terminal |
 | `No such file or directory` | You are in the wrong folder: `cd` into the episode's folder first, or use `run_all.py` from the top folder |
 
 ## Rules for every example
