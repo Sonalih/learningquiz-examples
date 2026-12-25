@@ -47,5 +47,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - name: Run every Java example
-        run: python run_all.py tutorials/java
+      - name: Run every Java example (and the data structures and algorithms in both languages)
+        run: python run_all.py tutorials/java tutorials/data-structures tutorials/algorithms
