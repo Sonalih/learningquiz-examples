@@ -3,6 +3,7 @@ package com.learningquiz.lunchbox.order;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -27,11 +28,14 @@ public class OrderController {
     private final MenuClient menu;
     private final DeliveryClient delivery;
     private final LunchOrderRepository orders;
+    private final ObjectProvider<OrderEvents> events;
 
-    public OrderController(MenuClient menu, DeliveryClient delivery, LunchOrderRepository orders) {
+    public OrderController(MenuClient menu, DeliveryClient delivery, LunchOrderRepository orders,
+                           ObjectProvider<OrderEvents> events) {
         this.menu = menu;
         this.delivery = delivery;
         this.orders = orders;
+        this.events = events;
     }
 
     @PostMapping("/orders")
@@ -57,6 +61,7 @@ public class OrderController {
         DeliveryClient.Delivery booked = delivery.book(order.getId(), order.getItem());
         order.assignRider(booked.rider(), booked.etaMinutes());
         orders.save(order);
+        events.ifAvailable(e -> e.orderPlaced(order));  // on AWS: tell the queue
         return ResponseEntity.status(HttpStatus.CREATED).body(new OrderReply(order.getId(), "CONFIRMED",
                 "Order placed.", order.getTotalPence(), order.getRider(), order.getEtaMinutes()));
     }

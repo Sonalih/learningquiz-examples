@@ -17,6 +17,7 @@ jobs:
           - tutorials/spring-boot/lunchbox-microservices
           - tutorials/spring-ai/nibbo-backend
           - tutorials/kafka/lunchbox-orders
+          - tutorials/aws/07-java-microservice-on-aws/infra
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -30,3 +31,34 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Build and run the tests
         run: ./gradlew test --no-daemon
+
+  # Session 7, step 1: build the three images and run the whole system with Docker Compose
+  docker-compose:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tutorials/aws/07-java-microservice-on-aws
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start
+        run: docker compose up --build -d
+      - name: Place orders
+        run: |
+          for i in $(seq 1 90); do curl -s localhost:8080/actuator/health | grep -q UP && break; sleep 2; done
+          echo "--- docker compose ps"
+          docker compose ps --format "table {{.Service}}\t{{.Image}}\t{{.Status}}"
+          echo "--- orders"
+          for item in falafel-wrap pad-thai jacket-potato unicorn-pie; do
+            echo "POST /orders $item"
+            curl -s -w "  -> HTTP %{http_code}\n" -X POST localhost:8080/orders \
+              -H "Content-Type: application/json" -d "{\"item\":\"$item\",\"quantity\":2}"
+          done
+          echo "--- saved in PostgreSQL"
+          docker compose exec -T db psql -U lunchbox -d lunchbox -c "select id, item, quantity, total_pence, rider from lunch_orders"
+          curl -sf localhost:8080/orders > /dev/null
+      - name: Logs if something failed
+        if: failure()
+        run: docker compose logs --tail 80
+      - name: Stop
+        if: always()
+        run: docker compose down -v

@@ -18,6 +18,7 @@ Runnable code for the [LearningQuiz](https://learningquiz.in) tutorials and the 
 | Spring Boot microservices | [tutorials/spring-boot/lunchbox-microservices](tutorials/spring-boot/lunchbox-microservices) | Session 5 of the Java videos |
 | Spring AI | [tutorials/spring-ai/nibbo-backend](tutorials/spring-ai/nibbo-backend) | Session 6 of the Java videos; no API key needed |
 | Kafka | [tutorials/kafka/lunchbox-orders](tutorials/kafka/lunchbox-orders) | Session 7 of the Java videos |
+| AWS | [tutorials/aws](tutorials/aws) | the Nibbo AWS sessions: 15 Python examples on a fake AWS (no account needed), and a Java microservice deployed to AWS end to end |
 
 Each lesson folder has its own README with the commands and the output you should see.
 

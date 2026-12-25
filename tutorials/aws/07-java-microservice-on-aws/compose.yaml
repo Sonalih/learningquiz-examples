@@ -1,0 +1,28 @@
+# Step 1: run the whole system on your laptop.
+#   docker compose up --build
+# then: curl -X POST localhost:8080/orders -H "Content-Type: application/json" -d '{"item":"falafel-wrap","quantity":2}'
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: lunchbox
+      POSTGRES_USER: lunchbox
+      POSTGRES_PASSWORD: local-only-password   # fine on a laptop; on AWS it lives in Secrets Manager
+
+  menu:
+    build: { context: ../../spring-boot/lunchbox-microservices, args: { SERVICE: menu-service } }
+
+  delivery:
+    build: { context: ../../spring-boot/lunchbox-microservices, args: { SERVICE: delivery-service } }
+
+  orders:
+    build: { context: ../../spring-boot/lunchbox-microservices, args: { SERVICE: order-service } }
+    ports: ["8080:8080"]
+    depends_on: [db, menu, delivery]
+    environment:
+      LUNCHBOX_MENUURL: http://menu:8081
+      LUNCHBOX_DELIVERYURL: http://delivery:8083
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/lunchbox
+      SPRING_DATASOURCE_USERNAME: lunchbox
+      SPRING_DATASOURCE_PASSWORD: local-only-password
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
