@@ -1,0 +1,2 @@
+rootProject.name = 'lunchbox-microservices'
+include 'menu-service', 'delivery-service', 'order-service'
