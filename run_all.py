@@ -26,6 +26,8 @@ def example_scripts(filters):
     scripts += [p for p in ROOT.glob("tutorials/**/*.py")
                 if p.name.startswith(("ex", "code", "walkthrough", "sales_report"))]
     scripts += list(ROOT.glob("tutorials/java/**/Demo.java"))
+    scripts += list(ROOT.glob("tutorials/data-structures/**/*.java"))
+    scripts += list(ROOT.glob("tutorials/algorithms/**/*.java"))
     for script in sorted(scripts):
         rel = script.relative_to(ROOT).as_posix()
         if not filters or any(f in rel for f in filters):
